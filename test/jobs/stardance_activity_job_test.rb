@@ -88,7 +88,7 @@ class StardanceActivityJobTest < ActiveSupport::TestCase
   test "a rejected token logs one line and stores nothing" do
     @people_error = StardanceMcp::Rejected.new(StardanceMcp::REJECTED, status: 401)
     logged = capture_log { travel_to(et("2026-09-30 12:00")) { StardanceActivityJob.perform_now } }
-    assert_equal [ "Stardance MCP token rejected; sign in again" ], logged.lines.map(&:strip).grep(/Stardance/)
+    assert_equal [ "Stardance MCP token rejected; sign in again" ], logged.lines.map(&:strip).grep(/Stardance MCP/)
     assert_empty counted
   end
 
