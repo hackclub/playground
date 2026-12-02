@@ -1,5 +1,19 @@
 require "test_helper"
 
+# Chrome 158 refuses Storage.clearDataForOrigin with the origin "*", which
+# Capybara 3.40's reset sends after every test. Until Capybara changes that,
+# the reset clears the cookies, and the app's own origin's storage, instead.
+module ChromeStorageClear
+  def execute_cdp(cmd, params = {})
+    return super unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+    super("Network.clearBrowserCookies")
+    server = Capybara.current_session.server
+    return unless server && params[:storageTypes].to_s.include?("local_storage")
+    super(cmd, origin: "http://#{server.host}:#{server.port}", storageTypes: "local_storage")
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageClear) if defined?(Capybara::Selenium::Driver::ChromeDriver)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   # Existing system tests explicitly cover the legacy desktop for guests.
   # New-site tests opt in during setup; teardown restores the visitor default.

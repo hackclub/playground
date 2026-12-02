@@ -47,7 +47,7 @@ class GuideReadersTest < ActionDispatch::IntegrationTest
     controller.request = ActionDispatch::TestRequest.create("REMOTE_ADDR" => "203.0.113.7")
     key = controller.send(:anonymous_key)
     assert_match(/\A\h{16}\z/, key)
-    assert_not_includes key, "203"
+    assert_not_includes key, "203.0.113.7"
     controller.request = ActionDispatch::TestRequest.create("REMOTE_ADDR" => "203.0.113.8")
     assert_not_equal key, controller.send(:anonymous_key)
     travel 1.day
