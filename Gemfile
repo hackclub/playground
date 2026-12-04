@@ -35,7 +35,8 @@ gem "bootsnap", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.2"
+gem "ruby-vips", "~> 2.3"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -72,5 +73,5 @@ gem "omniauth-rails_csrf_protection", "~> 2.0"
 gem "json", "~> 2.21"
 
 # Screenshot uploads go to the Hack Club R2 bucket through its S3 API.
-# ruby-vips comes with image_processing.
+# ruby-vips is listed above: image_processing 2 no longer pulls it in.
 gem "aws-sdk-s3", "~> 1.170", require: false
