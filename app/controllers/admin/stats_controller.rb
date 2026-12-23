@@ -1,6 +1,8 @@
 module Admin
   class StatsController < BaseController
     def show
+      return render json: StatsJson.new(ProgramStats.new).as_json if request.format.json?
+
       @stats = ProgramStats.new
       @nps = NpsStats.new
       @guide_funnel = guide_funnel
