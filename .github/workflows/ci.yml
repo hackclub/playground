@@ -5,6 +5,10 @@ on:
   push:
     branches: [ main ]
 
+# No job writes to the repository.
+permissions:
+  contents: read
+
 jobs:
   scan_ruby:
     runs-on: ubuntu-latest
