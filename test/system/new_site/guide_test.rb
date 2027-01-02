@@ -206,9 +206,15 @@ class NewSiteGuideSystemTest < ApplicationSystemTestCase
     GuidePage.all.each do |step|
       visit step.path
       assert_selector ".hub-outline ol ol a"
-      page.execute_script("scrollTo(0, document.documentElement.scrollHeight)")
       last = all(".hub-outline ol ol a").last.text
-      assert_selector ".hub-outline ol ol a.current", text: last, exact_text: true
+      # A late picture makes the page taller, and the outline only marks
+      # again on a scroll, so each try scrolls to the bottom afresh.
+      page.document.synchronize do
+        page.execute_script("scrollTo(0, 0); scrollTo(0, document.documentElement.scrollHeight)")
+        unless has_selector?(".hub-outline ol ol a.current", text: last, exact_text: true, wait: 0)
+          raise Capybara::ExpectationNotMet, "the outline doesn't mark #{last.inspect} at the bottom of #{step.path}"
+        end
+      end
       assert_selector ".hub-outline ol ol a.current", count: 1
     end
     visit "/guide/setup"
